@@ -1,0 +1,28 @@
+:root { color-scheme: light; font-family: Inter, Segoe UI, Arial, sans-serif; }
+* { box-sizing: border-box; }
+body { margin: 0; min-height: 100vh; background: #f3f6fb; color: #172033; }
+.page { width: min(760px, calc(100% - 32px)); margin: 64px auto; }
+.hero { text-align: center; margin-bottom: 30px; }
+.eyebrow { color: #5368d5; font-size: 12px; font-weight: 800; letter-spacing: 2px; }
+h1 { margin: 12px 0; font-size: clamp(30px, 6vw, 46px); letter-spacing: -1.5px; }
+.hero p { color: #64708a; line-height: 1.6; }
+.panel { background: white; padding: 30px; border-radius: 22px; box-shadow: 0 18px 55px #24365b12; }
+.upload-area { min-height: 190px; border: 2px dashed #cbd3e6; border-radius: 16px; display: flex; flex-direction: column; justify-content: center; align-items: center; gap: 10px; cursor: pointer; color: #68748d; text-align: center; padding: 20px; }
+.upload-area:hover { border-color: #6478e8; background: #f9faff; }
+.upload-area strong { color: #1e2940; font-size: 18px; }
+.upload-icon { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: #edf0ff; color: #5368d5; font-size: 25px; }
+input[type=file] { max-width: 100%; font-size: 13px; }
+button { width: 100%; margin-top: 20px; padding: 15px; border: 0; border-radius: 12px; background: #5368d5; color: white; font-size: 16px; font-weight: 700; cursor: pointer; }
+button:hover { background: #4054bd; }
+.notice { margin-top: 20px; padding: 14px; border-radius: 10px; }
+.error { background: #fff0f0; color: #a52e36; }
+.result { margin-top: 28px; text-align: center; border-top: 1px solid #edf0f5; padding-top: 26px; }
+.preview { max-width: 190px; max-height: 190px; object-fit: contain; border: 1px solid #edf0f5; border-radius: 12px; padding: 8px; }
+.result-label { display: inline-block; margin-top: 18px; padding: 8px 18px; border-radius: 99px; font-weight: 800; }
+.genuine { color: #147548; background: #e5f7ed; }
+.fake { color: #a52e36; background: #fff0f0; }
+.result h2 { font-size: 20px; }
+.result p { color: #65708a; }
+.disclaimer { font-size: 12px; line-height: 1.5; max-width: 520px; margin: 18px auto 0; }
+footer { text-align: center; color: #8a94a8; font-size: 12px; margin: 24px 0; }
+@media (max-width: 520px) { .page { margin: 32px auto; } .panel { padding: 20px; } }

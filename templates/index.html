@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Logo Authenticity Detector</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+  <main class="page">
+    <header class="hero">
+      <div class="eyebrow">AI • IMAGE CLASSIFICATION</div>
+      <h1>Logo Authenticity Detector</h1>
+      <p>Upload a logo image and let the CNN model classify it as fake or genuine.</p>
+    </header>
+
+    <section class="panel">
+      <form method="POST" enctype="multipart/form-data">
+        <label class="upload-area" for="logo">
+          <span class="upload-icon">↑</span>
+          <strong>Choose a logo image</strong>
+          <span id="filename">PNG, JPG, JPEG, BMP or GIF · Max 10 MB</span>
+          <input id="logo" name="logo" type="file" accept=".png,.jpg,.jpeg,.bmp,.gif" required>
+        </label>
+        <button type="submit">Analyze logo</button>
+      </form>
+
+      {% if error %}
+        <div class="notice error">{{ error }}</div>
+      {% endif %}
+
+      {% if result %}
+        <div class="result">
+          {% if image_url %}<img class="preview" src="{{ image_url }}" alt="Uploaded logo">{% endif %}
+          <div class="result-label {{ 'genuine' if result.label == 'Genuine' else 'fake' }}">
+            {{ result.label }}
+          </div>
+          <h2>{{ result.message }}</h2>
+          <p>Model confidence: <strong>{{ result.confidence }}%</strong></p>
+          <p class="disclaimer">This is a machine-learning prediction, not a guarantee of brand authenticity. Results depend on the quality and coverage of the training dataset.</p>
+        </div>
+      {% endif %}
+    </section>
+
+    <footer>Logo Detection Using Convolutional Neural Network · VGG16</footer>
+  </main>
+  <script>
+    const input = document.getElementById("logo");
+    const filename = document.getElementById("filename");
+    input.addEventListener("change", () => {
+      filename.textContent = input.files.length ? input.files[0].name : "PNG, JPG, JPEG, BMP or GIF · Max 10 MB";
+    });
+  </script>
+</body>
+</html>

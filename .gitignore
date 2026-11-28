@@ -1,0 +1,10 @@
+.venv/
+__pycache__/
+*.pyc
+models/*.keras
+uploads/*
+!uploads/README.txt
+dataset/fake/*
+!dataset/fake/README.txt
+dataset/genuine/*
+!dataset/genuine/README.txt
